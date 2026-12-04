@@ -284,6 +284,60 @@ h2 {
   max-width: 36rem;
 }
 
+
+/* =========================
+   Dashboard Heading & Search
+   ========================= */
+
+.dash-heading-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  margin-bottom: 0.4rem;
+}
+
+.dash-heading-row h1 {
+  margin-bottom: 0;
+  flex-shrink: 0;
+}
+
+.dashboard-search {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  width: min(100%, 440px);
+}
+
+.dashboard-search input {
+  width: 50%;
+  min-width: 0;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  background: var(--card-color);
+  color: var(--heading-color);
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-search input::placeholder {
+  color: var(--text-color);
+  opacity: 0.85;
+}
+
+.dashboard-search input:focus {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+.dashboard-search input::-webkit-search-cancel-button {
+  cursor: pointer;
+}
+
 .dash-actions {
   display: flex;
   flex-wrap: wrap;
@@ -328,6 +382,20 @@ h2 {
   }
 }
 
+
+@media (max-width: 900px) {
+  .dash-heading-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .dashboard-search {
+    width: min(100%, 440px);
+    justify-content: flex-start;
+  }
+}
+
 @media (max-width: 760px) {
   .nav {
     flex-direction: column;
@@ -355,6 +423,14 @@ h2 {
   .sidebar {
     border-right: 0;
     border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+  }
+
+  .dashboard-search {
+    width: 100%;
+  }
+
+  .dashboard-search input {
+    flex: 1;
   }
 
   .dash-main {

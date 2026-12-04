@@ -33,59 +33,39 @@
 
     </aside>
 
-
     <main class="dash-main">
 
       <header class="dash-header">
 
-        <h1>Dashboard</h1>
+        <div class="dash-heading-row">
+          <h1>Dashboard</h1>
 
-        <p class="welcome">
-          Welcome back, Developer. Ready to build something together?
-        </p>
+          <div class="dashboard-search">
+            <input type="search" id="room-search" placeholder="Search rooms..." aria-label="Search rooms">
+            <input type="search" id="language-search" placeholder="Search by language..." aria-label="Search by programming language">
+          </div>
+        </div>
+
+        <p class="welcome"> Welcome back, Developer. Ready to build something together? </p>
 
         <div class="dash-actions">
-
-          <!-- Create Room button -->
-          <button
-            class="btn btn-primary"
-            id="create-room-btn"
-            type="button"
-          >
-            + Create Room
-          </button>
-
-          <a class="btn btn-ghost" href="#">
-            Join Room
-          </a>
-
+          <button class="btn btn-primary" id="create-room-btn" type="button"> + Create Room </button>
+          <a class="btn btn-ghost" href="#"> Join Room </a>
         </div>
 
       </header>
 
-
       <section class="rooms" aria-labelledby="rooms-heading">
 
         <h2 id="rooms-heading">Your Rooms</h2>
-
-        <!-- JavaScript will add new room cards inside this container -->
         <div class="room-grid" id="room-grid">
 
           <article class="card room-card">
 
             <h3>JavaScript Playground</h3>
-
-            <p class="room-lang">
-              JavaScript
-            </p>
-
-            <p class="room-id">
-              Room ID: JS82K4
-            </p>
-
-            <a class="btn btn-primary" href="#">
-              Open Room →
-            </a>
+            <p class="room-lang"> JavaScript </p>
+            <p class="room-id"> Room ID: JS82K4 </p>
+            <a class="btn btn-primary" href="#"> Open Room → </a>
 
           </article>
 
@@ -93,37 +73,18 @@
           <article class="card room-card">
 
             <h3>Portfolio Website</h3>
-
-            <p class="room-lang">
-              HTML
-            </p>
-
-            <p class="room-id">
-              Room ID: HT19C3
-            </p>
-
-            <a class="btn btn-primary" href="#">
-              Open Room →
-            </a>
+            <p class="room-lang"> HTML </p>
+            <p class="room-id"> Room ID: HT19C3 </p>
+            <a class="btn btn-primary" href="#"> Open Room → </a>
 
           </article>
-
 
           <article class="card room-card">
 
             <h3>Algorithm Practice</h3>
-
-            <p class="room-lang">
-              Python
-            </p>
-
-            <p class="room-id">
-              Room ID: PY64N8
-            </p>
-
-            <a class="btn btn-primary" href="#">
-              Open Room →
-            </a>
+            <p class="room-lang"> Python </p>
+            <p class="room-id"> Room ID: PY64N8 </p>
+            <a class="btn btn-primary" href="#"> Open Room → </a>
 
           </article>
 
@@ -133,16 +94,7 @@
 
     </main>
 
-
-    <!-- =========================
-         Create Room Modal
-         ========================= -->
-
-    <div
-      class="modal"
-      id="create-room-modal"
-      aria-hidden="true"
-    >
+    <div class="modal" id="create-room-modal" aria-hidden="true">
 
       <div class="modal-content">
 
@@ -150,14 +102,7 @@
 
           <h2>Create a New Room</h2>
 
-          <button
-            class="modal-close"
-            id="close-modal-btn"
-            type="button"
-            aria-label="Close"
-          >
-            &times;
-          </button>
+          <button class="modal-close" id="close-modal-btn" type="button" aria-label="Close"> &times; </button>
 
         </div>
 
@@ -166,60 +111,24 @@
 
           <div class="form-group">
 
-            <label for="room-name">
-              Room Name
-            </label>
-
-            <input
-              type="text"
-              id="room-name"
-              name="room-name"
-              placeholder="Enter room name"
-              required
-            >
+            <label for="room-name"> Room Name </label>
+            <input type="text" id="room-name" name="room-name" placeholder="Enter room name" required >
 
           </div>
 
 
           <div class="form-group">
 
-            <label for="room-language">
-              Programming Language
-            </label>
+            <label for="room-language"> Programming Language </label>
+            <select id="room-language" name="room-language" required >
 
-            <select
-              id="room-language"
-              name="room-language"
-              required
-            >
-
-              <option value="">
-                Select a language
-              </option>
-
-              <option value="JavaScript">
-                JavaScript
-              </option>
-
-              <option value="Python">
-                Python
-              </option>
-
-              <option value="HTML">
-                HTML
-              </option>
-
-              <option value="CSS">
-                CSS
-              </option>
-
-              <option value="Java">
-                Java
-              </option>
-
-              <option value="C++">
-                C++
-              </option>
+              <option value=""> Select a language </option>
+              <option value="JavaScript"> JavaScript </option>
+              <option value="Python"> Python </option>
+              <option value="HTML"> HTML </option>
+              <option value="CSS"> CSS </option>
+              <option value="Java"> Java </option>
+              <option value="C++"> C++ </option>
 
             </select>
 
@@ -228,20 +137,8 @@
 
           <div class="modal-actions">
 
-            <button
-              class="btn btn-ghost"
-              id="cancel-modal-btn"
-              type="button"
-            >
-              Cancel
-            </button>
-
-            <button
-              class="btn btn-primary"
-              type="submit"
-            >
-              Create Room
-            </button>
+            <button class="btn btn-ghost" id="cancel-modal-btn" type="button" > Cancel </button>
+            <button class="btn btn-primary" type="submit" > Create Room </button>
 
           </div>
 
@@ -253,8 +150,6 @@
 
   </div>
 
-
-  <!-- JavaScript -->
   <script src="script.js"></script>
 
 </body>
