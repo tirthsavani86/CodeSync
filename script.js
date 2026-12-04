@@ -12,9 +12,19 @@ const roomGrid = document.getElementById("room-grid");
 const roomSearchInput = document.getElementById("room-search");
 const languageSearchInput = document.getElementById("language-search");
 
-const savedRooms = localStorage.getItem("codesyncRooms");
+let rooms = [];
 
-const rooms = savedRooms ? JSON.parse(savedRooms) : [];
+try {
+    const savedRooms = localStorage.getItem("codesyncRooms");
+    rooms = savedRooms ? JSON.parse(savedRooms) : [];
+
+    if (!Array.isArray(rooms)) {
+        rooms = [];
+    }
+} catch (error) {
+    console.error("Unable to load saved rooms:", error);
+    rooms = [];
+}
 
 rooms.forEach(function (room) {
 
@@ -36,7 +46,6 @@ function closeModal() {
   createRoomModal.setAttribute("aria-hidden", "true");
 
   createRoomForm.reset();
-
   createRoomBtn.focus();
 }
 
@@ -76,14 +85,16 @@ function generateRoomId(language) {
   };
 
   const prefix = languageCodes[language] || "RM";
+  let roomId;
 
-  const randomPart = Math.random()
-    .toString(36)
-    .substring(2, 6)
-    .toUpperCase();
+  do {
+    
+    const randomPart = Math.random().toString(36).substring(2, 6).toUpperCase();
 
-  return prefix + randomPart;
+    roomId = prefix + randomPart;
+  } while (rooms.some(room => room.id === roomId));
 
+  return roomId;
 }
 
 function createRoomCard(room) {
