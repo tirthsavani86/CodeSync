@@ -19,9 +19,8 @@ const languageSearchInput = document.getElementById("language-search");
 let rooms = [];
 
 try {
-    const savedRooms = localStorage.getItem("codesyncRooms");
-    rooms = savedRooms ? JSON.parse(savedRooms) : [];
-
+ const rooms = loadRooms();
+    
     if (!Array.isArray(rooms)) {
         rooms = [];
     }
