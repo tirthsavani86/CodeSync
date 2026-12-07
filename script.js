@@ -1,3 +1,7 @@
+import { loadRooms, saveRooms } from "./storage.js";
+import { fetchSampleUsers } from "./api.js";
+
+
 const createRoomBtn = document.getElementById("create-room-btn");
 const createRoomModal = document.getElementById("create-room-modal");
 const closeModalBtn = document.getElementById("close-modal-btn");
