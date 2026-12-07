@@ -100,6 +100,17 @@ function generateRoomId(language) {
   return roomId;
 }
 
+
+function generateUniqueRoomId(language) {
+    let roomId;
+
+    do {
+        roomId = generateRoomId(language);
+    } while (rooms.some((room) => room.id === roomId));
+
+    return roomId;
+}
+
 function createRoomCard(room) {
 
   const article = document.createElement("article");
@@ -170,11 +181,6 @@ function filterRooms() {
 roomSearchInput.addEventListener("input", filterRooms);
 languageSearchInput.addEventListener("input", filterRooms);
 
-function saveRooms() {
-
-  localStorage.setItem("codesyncRooms", JSON.stringify(rooms));
-}
-
 createRoomForm.addEventListener("submit", function (event) {
 
   event.preventDefault();
@@ -209,4 +215,43 @@ createRoomForm.addEventListener("submit", function (event) {
   roomGrid.appendChild(roomCard);
   filterRooms();
   closeModal();
+
+  
+const loadUsersBtn = document.getElementById("load-users-btn");
+const usersContainer = document.getElementById("users-container");
+const apiStatus = document.getElementById("api-status");
+
+loadUsersBtn.addEventListener("click", async function () {
+
+    apiStatus.textContent = "Loading developers...";
+    usersContainer.replaceChildren();
+
+    try {
+        const users = await fetchSampleUsers();
+
+        users.forEach(function (user) {
+
+            const userCard = document.createElement("article");
+            userCard.classList.add("card");
+
+            const name = document.createElement("h3");
+            name.textContent = user.name;
+
+            const email = document.createElement("p");
+            email.textContent = user.email;
+
+            userCard.appendChild(name);
+            userCard.appendChild(email);
+
+            usersContainer.appendChild(userCard);
+        });
+
+        apiStatus.textContent = "Developers loaded successfully.";
+
+    } catch (error) {
+        console.error("API request failed:", error);
+        apiStatus.textContent = "Could not load developers. Please try again.";
+    }
+});
+
 });
