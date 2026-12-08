@@ -526,3 +526,344 @@ h2 {
   gap: 12px;
   margin-top: 8px;
 }
+
+.dashboard-page {
+    width: min(100% - 3rem, 1200px);
+    min-height: 100vh;
+    margin: 0 auto;
+    padding: 3rem 0;
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.dashboard-title .eyebrow {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-page .dashboard-title h1 {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 0.5rem;
+}
+
+.dashboard-title > p:last-child {
+    color: var(--text-color);
+}
+
+.dashboard-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-stat {
+    padding: 1.5rem;
+}
+
+.dashboard-page .dashboard-stat h2 {
+    font-size: 2rem;
+    margin: 0.4rem 0;
+    color: var(--heading-color);
+}
+
+.dashboard-stat p {
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.dashboard-stat span {
+    font-size: 0.85rem;
+    color: var(--text-color);
+}
+
+.dashboard-panel {
+    padding: 1.75rem;
+    margin-bottom: 3rem;
+}
+
+.dashboard-page .dashboard-section-heading h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.35rem;
+}
+
+.dashboard-section-heading {
+    margin-bottom: 1.5rem;
+}
+
+.dashboard-section-heading p {
+    color: var(--text-color);
+    font-size: 0.95rem;
+}
+
+.create-room-form {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: end;
+    gap: 1rem;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.form-field label {
+    color: var(--heading-color);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.form-field input {
+    width: 100%;
+    min-width: 0;
+    padding: 0.8rem 0.9rem;
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 8px;
+    background: var(--bg-color);
+    color: var(--heading-color);
+    font: inherit;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-field input::placeholder {
+    color: var(--text-color);
+    opacity: 0.8;
+}
+
+.form-field input:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.1);
+}
+
+.create-room-form .btn {
+    min-height: 44px;
+    white-space: nowrap;
+}
+
+.dashboard-rooms {
+    margin-bottom: 2rem;
+}
+
+.dashboard-page .dashboard-rooms .dashboard-section-heading h2 {
+    margin-bottom: 0.35rem;
+}
+
+.dashboard-page .room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.dashboard-page .room-card {
+    min-width: 0;
+    padding: 1.4rem;
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 14px;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.dashboard-page .room-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--primary-color);
+}
+
+.room-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    margin-bottom: 1.1rem;
+}
+
+.room-icon {
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--accent-color);
+    font-weight: 700;
+}
+
+.room-lang {
+    font-size: 0.85rem;
+}
+
+.dashboard-page .room-card h3 {
+    color: var(--heading-color);
+    font-size: 1.15rem;
+    margin-bottom: 0.5rem;
+    overflow-wrap: anywhere;
+}
+
+.dashboard-page .room-id {
+    color: var(--text-color);
+    font-size: 0.8rem;
+    overflow-wrap: anywhere;
+    margin-bottom: 1.2rem;
+}
+
+.room-id span {
+    color: var(--accent-color);
+}
+
+.room-join-btn {
+    margin-top: auto;
+}
+
+.empty-state {
+    padding: 3rem 1.5rem;
+    text-align: center;
+    background: var(--card-color);
+    border: 1px dashed rgba(148, 163, 184, 0.3);
+    border-radius: 14px;
+}
+
+.empty-icon {
+    display: inline-grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: rgba(139, 92, 246, 0.15);
+    color: var(--accent-color);
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.empty-state h3 {
+    color: var(--heading-color);
+    margin-bottom: 0.4rem;
+}
+
+.empty-state p {
+    color: var(--text-color);
+    font-size: 0.9rem;
+}
+
+.joined-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.2rem 1.4rem;
+    margin-top: 2rem;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    border-radius: 12px;
+    background: rgba(56, 189, 248, 0.08);
+}
+
+.joined-banner strong {
+    color: var(--heading-color);
+}
+
+.joined-banner p {
+    color: var(--text-color);
+    font-size: 0.85rem;
+    margin-top: 0.25rem;
+    overflow-wrap: anywhere;
+}
+
+
+.landing-dashboard-cta {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 3rem 1.5rem;
+    margin: 1rem 6vw 3rem;
+    text-align: center;
+    background: var(--card-color);
+    border: 1px solid rgba(139, 92, 246, 0.2);
+    border-radius: 16px;
+}
+
+.landing-dashboard-cta h2 {
+    margin-bottom: 0;
+}
+
+.landing-dashboard-cta p {
+    max-width: 34rem;
+    margin-bottom: 0.5rem;
+}
+
+.landing-dashboard-cta .btn {
+    margin-top: 0.5rem;
+}
+
+/* Dashboard responsive layout */
+
+@media (max-width: 900px) {
+    .create-room-form {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .create-room-form .btn {
+        grid-column: 1 / -1;
+        justify-self: start;
+    }
+
+    .dashboard-page .room-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .dashboard-page {
+        width: min(100% - 2rem, 1200px);
+        padding: 2rem 0;
+    }
+
+    .dashboard-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .dashboard-overview {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-panel {
+        padding: 1.25rem;
+    }
+
+    .create-room-form {
+        grid-template-columns: 1fr;
+    }
+
+    .create-room-form .btn {
+        grid-column: auto;
+        width: 100%;
+    }
+
+    .dashboard-page .room-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .joined-banner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .landing-dashboard-cta {
+        margin-left: 1rem;
+        margin-right: 1rem;
+    }
+}
