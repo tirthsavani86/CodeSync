@@ -1,5 +1,4 @@
-
-import { useState } from "react";
+import { useState, useContext } from "react";
 import "./App.css";
 
 import Navbar from "./components/Navbar.jsx";
@@ -7,14 +6,17 @@ import Hero from "./components/Hero.jsx";
 import About from "./components/About.jsx";
 import Features from "./components/Features.jsx";
 import Footer from "./components/Footer.jsx";
-
+import RefDemo from "./components/RefDemo.jsx";
 import CreateRoom from "./components/CreateRoom.jsx";
 import RoomList from "./components/RoomList.jsx";
+
+import { UserContext } from "./context/UserContext";
 
 function App() {
     const [rooms, setRooms] = useState([]);
     const [showDashboard, setShowDashboard] = useState(false);
     const [joinedRoom, setJoinedRoom] = useState(null);
+    const { data } = useContext(UserContext);
 
     function addRoom(roomDetails) {
         const newRoom = {
@@ -31,14 +33,18 @@ function App() {
     }
 
     if (showDashboard) {
-        return (
-            <main className="dashboard-page">
 
+        return (
+
+            <main className="dashboard-page">
+            
                 <header className="dashboard-header">
+
                     <div className="dashboard-title">
                         <p className="eyebrow">YOUR WORKSPACE</p>
                         <h1>CodeSync Dashboard</h1>
                         <p>Manage your coding rooms and collaborate with others.</p>
+
                     </div>
 
                     <button
@@ -48,35 +54,59 @@ function App() {
                     >
                         ← Back to Landing Page
                     </button>
+
                 </header>
 
+                <div>
+
+                    <h2>Welcome back, {data.name}!</h2>
+                    <p> {data.email} </p>
+                    <p> {data.username} </p> 
+
+                </div>
+
+                <RefDemo />
+                
                 <section className="dashboard-overview">
+                    
                     <div className="dashboard-stat card">
+                    
                         <p>Total Rooms</p>
                         <h2>{rooms.length}</h2>
                         <span>Your created coding rooms</span>
+                    
                     </div>
 
                     <div className="dashboard-stat card">
+                    
                         <p>Workspace</p>
                         <h2>Ready</h2>
                         <span>Create a room and start coding</span>
+                    
                     </div>
+                
                 </section>
 
                 <section className="dashboard-panel card">
+                    
                     <div className="dashboard-section-heading">
+                    
                         <h2>Create a New Room</h2>
                         <p>Choose a name and programming language for your room.</p>
+                    
                     </div>
 
                     <CreateRoom onCreateRoom={addRoom} />
+                
                 </section>
 
                 <section className="dashboard-rooms">
+                
                     <div className="dashboard-section-heading">
+                
                         <h2>Your Rooms</h2>
                         <p>Open one of your existing coding rooms.</p>
+                
                     </div>
 
                     <RoomList
@@ -87,12 +117,15 @@ function App() {
 
                 {joinedRoom && (
                     <div className="joined-banner" role="status">
+                
                         <div>
+                
                             <strong>Room selected: {joinedRoom.name}</strong>
                             <p>
                                 Language: {joinedRoom.language}
                                 {" · "}
                                 ID: {joinedRoom.id}
+                
                             </p>
                         </div>
 
@@ -103,6 +136,7 @@ function App() {
                         >
                             Dismiss
                         </button>
+                
                     </div>
                 )}
 
@@ -119,6 +153,7 @@ function App() {
             <Footer />
 
             <section className="landing-dashboard-cta">
+            
                 <h2>Ready to collaborate?</h2>
                 <p>Open your CodeSync workspace and manage your coding rooms.</p>
 
@@ -129,7 +164,9 @@ function App() {
                 >
                     Open Dashboard →
                 </button>
+            
             </section>
+        
         </>
     );
 }

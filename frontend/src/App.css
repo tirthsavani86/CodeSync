@@ -807,8 +807,6 @@ h2 {
     margin-top: 0.5rem;
 }
 
-/* Dashboard responsive layout */
-
 @media (max-width: 900px) {
     .create-room-form {
         grid-template-columns: 1fr 1fr;
@@ -866,4 +864,123 @@ h2 {
         margin-left: 1rem;
         margin-right: 1rem;
     }
+}
+
+:root[data-theme="light"] {
+  --bg-color: #F8FAFC;
+  --card-color: #FFFFFF;
+  --primary-color: #7C3AED;
+  --accent-color: #0284C7;
+  --heading-color: #0F172A;
+  --text-color: #475569;
+}
+
+:root[data-theme="light"] body {
+  background: var(--bg-color);
+  color: var(--text-color);
+}
+
+:root[data-theme="light"] .nav {
+  background: rgba(248, 250, 252, 0.92);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .btn-ghost {
+  color: var(--heading-color);
+  border-color: rgba(2, 132, 199, 0.4);
+}
+
+:root[data-theme="light"] .btn-ghost:hover {
+  color: var(--accent-color);
+  border-color: var(--accent-color);
+}
+
+:root[data-theme="light"] .card,
+:root[data-theme="light"] .dashboard-page .room-card {
+  background: var(--card-color);
+  border-color: rgba(124, 58, 237, 0.15);
+}
+
+:root[data-theme="light"] .sidebar {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .side-divider {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .side-nav a:hover,
+:root[data-theme="light"] .side-nav a.active {
+  background: rgba(124, 58, 237, 0.08);
+}
+
+:root[data-theme="light"] .dashboard-search input {
+  background: var(--card-color);
+  color: var(--heading-color);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme="light"] .form-field input,
+:root[data-theme="light"] .form-group input,
+:root[data-theme="light"] .form-group select {
+  background: #FFFFFF;
+  color: var(--heading-color);
+  border-color: rgba(15, 23, 42, 0.18);
+}
+
+:root[data-theme="light"] .modal {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+:root[data-theme="light"] .modal-content {
+  background: var(--card-color);
+  border-color: rgba(15, 23, 42, 0.15);
+}
+
+:root[data-theme="light"] .modal-close {
+  color: var(--text-color);
+}
+
+:root[data-theme="light"] .empty-state {
+  background: var(--card-color);
+  border-color: rgba(15, 23, 42, 0.2);
+}
+
+:root[data-theme="light"] .joined-banner {
+  background: rgba(2, 132, 199, 0.06);
+  border-color: rgba(2, 132, 199, 0.2);
+}
+
+:root[data-theme="light"] .footer {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+:root[data-theme="light"] .landing-dashboard-cta {
+  background: var(--card-color);
+  border-color: rgba(124, 58, 237, 0.15);
+}
+
+body,
+.nav,
+.card,
+.room-card,
+.sidebar,
+.modal-content,
+.dashboard-search input,
+.form-field input,
+.form-group input,
+.form-group select,
+.empty-state,
+.landing-dashboard-cta {
+  transition: background-color 0.25s ease,
+              color 0.25s ease,
+              border-color 0.25s ease;
+}
+
+.nav-links .btn {
+    white-space: nowrap;
+}
+
+.nav-links {
+    flex-wrap: wrap;
 }
