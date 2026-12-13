@@ -16,7 +16,6 @@
     color: var(--accent-color);
   }
 
-  /* Buttons (used by RoomList etc.) */
   .btn {
     display: inline-flex;
     align-items: center;
@@ -55,7 +54,6 @@
     color: var(--accent-color);
   }
 
-  /* About / Why sections */
   .hero,
   .about,
   .why {
@@ -64,7 +62,15 @@
 
   .about,
   .why {
+    width: 100%;
     padding: 4.5rem 6vw;
+    margin-inline: auto;
+  }
+
+  .about > *,
+  .why > * {
+    max-width: 1200px;
+    margin-inline: auto;
   }
 
   h2 {
@@ -82,8 +88,11 @@
   .blocks,
   .cards {
     display: grid;
+    width: 100%;
+    max-width: 1200px;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 1.25rem;
+    margin-inline: auto;
   }
 
   .block h3,
@@ -104,33 +113,62 @@
     border: 1px solid rgba(139, 92, 246, 0.18);
   }
 
-  /* Footer */
   .footer {
+    width: 100%;
     padding: 2.5rem 6vw 2rem;
     border-top: 1px solid rgba(148, 163, 184, 0.12);
     display: grid;
-    gap: 1rem;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1.5rem;
   }
 
-  .footer-brand p {
-    margin-top: 0.35rem;
-    max-width: 22rem;
+  .footer-brand {
+    min-width: 0;
   }
 
   .footer-links {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
     gap: 1.25rem;
   }
 
-  .footer-links a:hover {
-    color: var(--heading-color);
+  .footer-links a {
+    white-space: nowrap;
   }
 
   .copyright {
+    grid-column: 1 / -1;
+    margin: 0;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
     font-size: 0.85rem;
   }
 
-  /* Room cards (RoomList) */
+.footer-brand p {
+    margin-top: 0.35rem;
+    max-width: 22rem;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.25rem;
+}
+
+.footer-links a:hover {
+    color: var(--heading-color);
+}
+
+.copyright {
+    grid-column: 1 / -1;
+    font-size: 0.85rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(148, 163, 184, 0.12);
+}
+
   .room-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -245,7 +283,6 @@
     font-size: 0.9rem;
   }
 
-  /* Modal / form-group (kept in case something still uses them) */
   .modal {
     display: none;
     position: fixed;
@@ -326,7 +363,6 @@
     margin-top: 8px;
   }
 
-  /* Responsive (legacy components) */
   @media (max-width: 1024px) {
     .room-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -340,9 +376,27 @@
   }
 
   @media (max-width: 760px) {
+    .about,
+    .why {
+      padding: 3.5rem 5vw;
+    }
+
     .blocks,
     .cards {
       grid-template-columns: 1fr;
+    }
+
+    .footer {
+      grid-template-columns: 1fr;
+      padding: 2rem 5vw 1.5rem;
+    }
+
+    .footer-links {
+      justify-content: flex-start;
+    }
+
+    .copyright {
+      grid-column: 1;
     }
   }
 
@@ -353,7 +407,6 @@
     }
   }
 
-  /* Light theme overrides for the legacy classes above */
   :root[data-theme="light"] .btn-ghost {
     color: var(--heading-color);
     border-color: rgba(2, 132, 199, 0.4);
