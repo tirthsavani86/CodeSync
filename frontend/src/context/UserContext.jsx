@@ -1,8 +1,10 @@
+
 import { createContext, useState } from "react";
 
-const UserContext = createContext();
+export const UserContext = createContext();
 
-function UserProvider({ children }) {
+export function UserProvider({ children }) {
+    const [isAuthenticated, setIsAuthenticated] = useState(false);
 
     const [data, setData] = useState({
         name: "Alex Morgan",
@@ -10,11 +12,25 @@ function UserProvider({ children }) {
         username: "alexmorgan"
     });
 
+    const login = () => {
+        setIsAuthenticated(true);
+    };
+
+    const logout = () => {
+        setIsAuthenticated(false);
+    };
+
     return (
-        <UserContext.Provider value={{ data, setData }}>
+        <UserContext.Provider
+            value={{
+                isAuthenticated,
+                login,
+                logout,
+                data,
+                setData
+            }}
+        >
             {children}
         </UserContext.Provider>
     );
 }
-
-export { UserContext, UserProvider };
