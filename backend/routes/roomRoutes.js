@@ -1,52 +1,58 @@
 const express = require("express");
 const router = express.Router();
 
-let rooms = [];
+const Room = require("../models/Room");
 
-router.get("/", (req, res) => {
+router.get("/", async (req, res) => {
 
-    res.json(rooms);
+    try {
+    
+        const rooms = await Room.find();
+        res.status(200).json(rooms);
+    }
+    catch (error) {
+    
+        res.status(500).json({ message: error.message });
+    }   
 });
 
-router.post("/", (req, res) => {
+router.get("/:id", async (req, res) => {
+    try {
+        const room = await Room.findById(req.params.id);
 
-    const {name, language} = req.body;
+        if (!room) {
+            return res.status(404).json({
+                message: "Room not found"
+            });
+        }
 
-    if (!name || !language){
-
-        return res.status(400).json({
-
-            message: "Room name and language are required"
-        });
+        res.status(200).json(room);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
     }
-
-    const newRoom = {
-        id: Date.now().toString(),
-        name,
-        language
-    };
-
-    rooms.push(newRoom);
-
-    res.status(201).json(newRoom);
 });
+router.post("/", async (req, res) => {
+    try {
 
-router.get("/:roomID", (req, res) => {
+        console.log("Request body:", req.body);
+        console.log("Content-Type:", req.headers["content-type"]);
+        const { name, language } = req.body;
 
-    const room = rooms.find(
-        
-        room => room.id === req.params.roomID
-    );
+        if (!name || !language) {
+            return res.status(400).json({
+                message: "Room name and language are required"
+            });
+        }
 
-    if (!room){
-
-        return res.status(404).json({
-
-            message: "Room not found"
+        const newRoom = await Room.create({
+            name,
+            language
         });
-    }
 
-    res.json(room);
-})
+        res.status(201).json(newRoom);
+    } catch (error) {
+        res.status(400).json({ message: error.message });
+    }
+});
 
 module.exports = router;
