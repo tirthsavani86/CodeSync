@@ -5,13 +5,13 @@ const roomSchema = new mongoose.Schema({
     name: {
 
         type: String,
-        required: true
+        required: [true, "Room name is required"]
     },
 
     language: {
 
         type: String,
-        required: true
+        required: [true, "Language is required"]
     },
 
     createdAt: {
@@ -20,6 +20,8 @@ const roomSchema = new mongoose.Schema({
         default: Date.now
     }
 });
+
+roomSchema.index({ language: 1 });
 
 const Room = mongoose.model("Room", roomSchema);
 
