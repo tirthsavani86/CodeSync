@@ -5,6 +5,7 @@ const connectDB = require("./config/db");
 const roomRoutes = require("./routes/roomRoutes");
 
 const app = express();
+
 app.use(express.json());
 
 app.use("/api/rooms", roomRoutes);
