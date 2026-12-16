@@ -1,5 +1,7 @@
-import { useState, useContext } from "react";
+
+import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
+import { getRooms } from "../api";
 
 import CreateRoom from "../components/CreateRoom.jsx";
 import RoomList from "../components/RoomList.jsx";
@@ -15,118 +17,217 @@ function Dashboard() {
 
     const { data } = useContext(UserContext);
 
-    function addRoom(roomDetails) {
-        const newRoom = {
-            id: crypto.randomUUID(),
-            name: roomDetails.roomName,
-            language: roomDetails.programmingLanguage
-        };
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-        setRooms(previousRooms => [...previousRooms, newRoom]);
+    // Add newly created room to the existing list
+    function handleRoomCreated(newRoom) {
+        setRooms((previousRooms) => {
+            const alreadyExists = previousRooms.some(
+                (room) => room._id === newRoom._id
+            );
+
+            if (alreadyExists) {
+                return previousRooms;
+            }
+
+            return [newRoom, ...previousRooms];
+        });
     }
 
+    // Select a room
     function handleJoinRoom(room) {
         setJoinedRoom(room);
     }
 
+    // Fetch existing rooms from MongoDB
+    useEffect(() => {
+        let isMounted = true;
+
+        const fetchRooms = async () => {
+            try {
+                setLoading(true);
+                setError("");
+
+                const fetchedRooms = await getRooms();
+
+                if (isMounted) {
+                    setRooms(fetchedRooms);
+                }
+            } catch (err) {
+                if (isMounted) {
+                    setError(err.message);
+                }
+            } finally {
+                if (isMounted) {
+                    setLoading(false);
+                }
+            }
+        };
+
+        fetchRooms();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
     return (
+        <main className="dashboard-page mx-auto min-h-screen w-[min(calc(100%-2rem),1200px)] py-8 min-[651px]:w-[min(calc(100%-3rem),1200px)] min-[651px]:py-12">
 
-            <main className="dashboard-page mx-auto min-h-screen w-[min(calc(100%-2rem),1200px)] py-8 min-[651px]:w-[min(calc(100%-3rem),1200px)]
-                min-[651px]:py-12">
-
-                <Link to="/">← Back to Landing Page</Link>
-                <header className="mb-10 flex flex-col items-start gap-5 min-[651px]:flex-row min-[651px]:items-center min-[651px]:justify-between 
-                    min-[651px]:gap-8">
-
-                    <div>
-
-                        <p className="mb-2 text-[0.8rem] font-bold tracking-[0.12em] text-sky-600 dark:text-[#38BDF8]"> YOUR WORKSPACE </p>
-                        <h1 className={`mb-2 text-[clamp(2rem,4vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.04em] ${headingText}`}> CodeSync Dashboard 
-                        </h1>
-                        <p>Manage your coding rooms and collaborate with others.</p>
-                    
-                    </div>
-
-                    <button className={btnGhost} type="button" onClick={() => setShowDashboard(false)}> ← Back to Landing Page </button>
-
-                </header>
+            {/* Dashboard Header */}
+            <header className="mb-10 flex flex-col items-start gap-5 min-[651px]:flex-row min-[651px]:items-center min-[651px]:justify-between min-[651px]:gap-8">
 
                 <div>
+                    <p className="mb-2 text-[0.8rem] font-bold tracking-[0.12em] text-sky-600 dark:text-[#38BDF8]">
+                        YOUR WORKSPACE
+                    </p>
 
-                    <h2 className={`mb-8 text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.03em] ${headingText}`}> Welcome back, {data.name}! </h2>
-                    <p>{data.email}</p>
-                    <p>{data.username}</p>
-                
+                    <h1 className={`mb-2 text-[clamp(2rem,4vw,2.8rem)] font-bold leading-[1.05] tracking-[-0.04em] ${headingText}`}>
+                        CodeSync Dashboard
+                    </h1>
+
+                    <p>Manage your coding rooms and collaborate with others.</p>
                 </div>
 
-                <section className="mb-8 grid grid-cols-1 gap-5 min-[651px]:grid-cols-2">
+                <Link to="/" className={btnGhost}>
+                    Back to Landing Page
+                </Link>
 
-                    <div className={`${card} p-6`}>
-                
-                        <p className={sectionSub}>Total Rooms</p>
-                        <h2 className={`my-[0.4rem] text-[2rem] font-bold ${headingText}`}>{rooms.length}</h2>
-                        <span className="text-[0.85rem]">Your created coding rooms</span>
-                
-                    </div>
+            </header>
 
-                    <div className={`${card} p-6`}>
-                
-                        <p className={sectionSub}>Workspace</p>
-                        <h2 className={`my-[0.4rem] text-[2rem] font-bold ${headingText}`}>Ready</h2>
-                        <span className="text-[0.85rem]">Create a room and start coding</span>
-                
-                    </div>
+            {/* User Information */}
+            <div className="mb-8">
+                <h2 className={`mb-2 text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.03em] ${headingText}`}>
+                    Welcome back, {data?.name || "User"}!
+                </h2>
 
-                </section>
+                <p>{data?.email}</p>
+                <p>{data?.username}</p>
+            </div>
 
-                <section className={`${card} mb-12 p-5 min-[651px]:p-7`}>
+            {/* Dashboard Summary */}
+            <section className="mb-8 grid grid-cols-1 gap-5 min-[651px]:grid-cols-2">
 
-                    <div className="mb-6">
-                
-                        <h2 className={sectionTitle}>Create a New Room</h2>
-                        <p className={sectionSub}>Choose a name and programming language for your room.</p>
-                
-                    </div>
+                <div className={`${card} p-6`}>
+                    <p className={sectionSub}>Total Rooms</p>
 
-                    <CreateRoom onCreateRoom={addRoom} />
+                    <h2 className={`my-[0.4rem] text-[2rem] font-bold ${headingText}`}>
+                        {rooms.length}
+                    </h2>
 
-                </section>
+                    <span className="text-[0.85rem]">
+                        Your created coding rooms
+                    </span>
+                </div>
 
-                <section className="dashboard-rooms mb-8">
+                <div className={`${card} p-6`}>
+                    <p className={sectionSub}>Workspace</p>
 
-                    <div className="mb-6">
-                
-                        <h2 className={sectionTitle}>Your Rooms</h2>
-                        <p className={sectionSub}>Open one of your existing coding rooms.</p>
-                
-                    </div>
+                    <h2 className={`my-[0.4rem] text-[2rem] font-bold ${headingText}`}>
+                        Ready
+                    </h2>
 
-                    <RoomList rooms={rooms} onJoinRoom={handleJoinRoom} />
+                    <span className="text-[0.85rem]">
+                        Create a room and start coding
+                    </span>
+                </div>
 
-                </section>
+            </section>
 
-                {joinedRoom && (
-                    <div
-                        className="mt-8 flex flex-col items-start gap-4 rounded-xl border px-[1.4rem] py-[1.2rem]
-                                   min-[651px]:flex-row min-[651px]:items-center min-[651px]:justify-between
-                                   border-sky-600/20 bg-sky-600/6 dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/8" role="status" >
+            {/* Create Room Section */}
+            <section className={`${card} mb-12 p-5 min-[651px]:p-7`}>
 
-                        <div>
+                <div className="mb-6">
+                    <h2 className={sectionTitle}>
+                        Create a New Room
+                    </h2>
 
-                            <strong className={headingText}>Room selected: {joinedRoom.name}</strong>
-                            <p className="mt-1 text-[0.85rem] wrap-anywhere"> Language: {joinedRoom.language}{" · "} ID: {joinedRoom.id} </p>
+                    <p className={sectionSub}>
+                        Choose a name and programming language for your room.
+                    </p>
+                </div>
 
-                        </div>
+                <CreateRoom onRoomCreated={handleRoomCreated} />
 
-                        <button type="button" className={btnGhost} onClick={() => setJoinedRoom(null)} > Dismiss </button>
+            </section>
 
+            {/* Existing Rooms Section */}
+            <section className="dashboard-rooms mb-10">
+
+                <div className="mb-6">
+                    <h2 className={sectionTitle}>
+                        Your Rooms
+                    </h2>
+
+                    <p className={sectionSub}>
+                        Open one of your existing coding rooms.
+                    </p>
+                </div>
+
+                {loading && (
+                    <p className="py-6 text-center">
+                        Loading rooms...
+                    </p>
+                )}
+
+                {!loading && error && (
+                    <p className="error-message py-4" role="alert">
+                        {error}
+                    </p>
+                )}
+
+                {!loading && !error && rooms.length === 0 && (
+                    <div className={`${card} p-8 text-center`}>
+                        <h3 className={`mb-2 text-lg font-semibold ${headingText}`}>
+                            No rooms yet
+                        </h3>
+
+                        <p className="text-sm">
+                            Create your first coding room to get started!
+                        </p>
                     </div>
                 )}
 
-            </main>
+                {!loading && !error && rooms.length > 0 && (
+                    <RoomList
+                        rooms={rooms}
+                        onJoinRoom={handleJoinRoom}
+                    />
+                )}
 
-        );
+            </section>
 
+            {/* Selected Room Information */}
+            {joinedRoom && (
+                <div
+                    className="mt-8 flex flex-col items-start gap-4 rounded-xl border border-sky-600/20 bg-sky-600/6 px-[1.4rem] py-[1.2rem] dark:border-[#38BDF8]/30 dark:bg-[#38BDF8]/8 min-[651px]:flex-row min-[651px]:items-center min-[651px]:justify-between"
+                    role="status"
+                >
+                    <div>
+                        <strong className={headingText}>
+                            Room selected: {joinedRoom.name}
+                        </strong>
+
+                        <p className="mt-1 break-all text-[0.85rem]">
+                            Language: {joinedRoom.language}
+                            {" · "}
+                            ID: {joinedRoom._id}
+                        </p>
+                    </div>
+
+                    <button
+                        type="button"
+                        className={btnGhost}
+                        onClick={() => setJoinedRoom(null)}
+                    >
+                        Dismiss
+                    </button>
+                </div>
+            )}
+
+        </main>
+    );
 }
 
 export default Dashboard;
