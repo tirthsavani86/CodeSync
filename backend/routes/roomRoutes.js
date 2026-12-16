@@ -8,7 +8,6 @@ router.get("/", async (req, res) => {
     try {
     
         const { language, name } = req.query;
-
         const filter = {};
 
         if (language) {
@@ -22,7 +21,6 @@ router.get("/", async (req, res) => {
         }
 
         const rooms = await Room.find(filter);
-
         res.status(200).json(rooms);
     }
     catch (error) {
