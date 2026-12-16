@@ -5,17 +5,6 @@
     outline-offset: 3px;
   }
 
-  .logo {
-    font-weight: 700;
-    font-size: 1.25rem;
-    letter-spacing: -0.03em;
-    color: var(--heading-color);
-  }
-
-  .logo::first-letter {
-    color: var(--accent-color);
-  }
-
   .btn {
     display: inline-flex;
     align-items: center;
@@ -54,12 +43,6 @@
     color: var(--accent-color);
   }
 
-  .hero,
-  .about,
-  .why {
-    scroll-margin-top: 5rem;
-  }
-
   .about,
   .why {
     width: 100%;
@@ -67,11 +50,6 @@
     margin-inline: auto;
   }
 
-  .about > *,
-  .why > * {
-    max-width: 1200px;
-    margin-inline: auto;
-  }
 
   h2 {
     color: var(--heading-color);
@@ -85,25 +63,11 @@
     font-weight: 700;
   }
 
-  .blocks,
-  .cards {
-    display: grid;
-    width: 100%;
-    max-width: 1200px;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 1.25rem;
-    margin-inline: auto;
-  }
-
   .block h3,
   .card h3 {
     color: var(--heading-color);
     font-size: 1.15rem;
     margin-bottom: 0.4rem;
-  }
-
-  .block h3 {
-    color: var(--accent-color);
   }
 
   .card {
@@ -113,61 +77,27 @@
     border: 1px solid rgba(139, 92, 246, 0.18);
   }
 
-  .footer {
-    width: 100%;
-    padding: 2.5rem 6vw 2rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 1.5rem;
-  }
-
-  .footer-brand {
-    min-width: 0;
+  .footer-brand p {
+    margin-top: 0.35rem;
+    max-width: 22rem;
   }
 
   .footer-links {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    justify-content: flex-end;
     gap: 1.25rem;
   }
 
-  .footer-links a {
-    white-space: nowrap;
+  .footer-links a:hover {
+    color: var(--heading-color);
   }
 
   .copyright {
     grid-column: 1 / -1;
-    margin: 0;
+    font-size: 0.85rem;
     padding-top: 1rem;
     border-top: 1px solid rgba(148, 163, 184, 0.12);
-    font-size: 0.85rem;
   }
-
-.footer-brand p {
-    margin-top: 0.35rem;
-    max-width: 22rem;
-}
-
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-}
-
-.footer-links a:hover {
-    color: var(--heading-color);
-}
-
-.copyright {
-    grid-column: 1 / -1;
-    font-size: 0.85rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(148, 163, 184, 0.12);
-}
 
   .room-grid {
     display: grid;
@@ -375,12 +305,6 @@
     }
   }
 
-  @media (max-width: 760px) {
-    .about,
-    .why {
-      padding: 3.5rem 5vw;
-    }
-
     .blocks,
     .cards {
       grid-template-columns: 1fr;
@@ -444,9 +368,6 @@
     border-color: rgba(15, 23, 42, 0.2);
   }
 
-  :root[data-theme="light"] .footer {
-    border-color: rgba(15, 23, 42, 0.1);
-  }
 
   .card,
   .room-card,
@@ -456,4 +377,3 @@
   .empty-state {
     transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   }
-}
