@@ -1,8 +1,6 @@
-
 import RoomCard from "./RoomCard.jsx";
 
 function RoomList({ rooms, onJoinRoom }) {
-
     if (rooms.length === 0) {
         return (
             <div className="empty-state">
@@ -17,7 +15,7 @@ function RoomList({ rooms, onJoinRoom }) {
         <div className="room-grid">
             {rooms.map((room) => (
                 <RoomCard
-                    key={room.id}
+                    key={room._id}
                     room={room}
                     onJoinRoom={onJoinRoom}
                 />

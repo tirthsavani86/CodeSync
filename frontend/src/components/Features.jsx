@@ -1,12 +1,17 @@
-import FeatureCard from "./Featurecard";
+import FeatureCard from "./FeatureCard.jsx";
+import { headingText } from "./ui.js";
 
 const Features = () => {
+
     return (
-        <section className="why" id="features">
 
-            <h2>Why CodeSync?</h2>
+        <section className="mx-auto w-full max-w-300 scroll-mt-20 px-[6vw] py-16 md:py-20" id="features" >
 
-            <div className="cards">
+            <h2 className={`mb-8 text-[clamp(1.75rem,3vw,2.4rem)] font-bold tracking-[-0.03em] ${headingText}`}>
+                Why CodeSync?
+            </h2>
+
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
                 <FeatureCard
                     title="Real-time Collaboration"
@@ -24,7 +29,7 @@ const Features = () => {
                 />
 
             </div>
-
+        
         </section>
     );
 };

@@ -11,7 +11,7 @@ function RoomCard({ room, onJoinRoom }) {
             <h3>{room.name}</h3>
 
             <p className="room-id">
-                Room ID: <span>{room.id}</span>
+                Room ID: <span>{room._id}</span>
             </p>
 
             <button

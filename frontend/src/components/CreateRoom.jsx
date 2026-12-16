@@ -1,85 +1,96 @@
 import { useState } from "react";
-import { btnPrimary, headingText, inputStyle } from "./ui.js";
+import { createRoom } from "../api";
 
-function CreateRoom({ onCreateRoom }) {
-    const [roomName, setRoomName] = useState("");
-    const [programmingLanguage, setProgrammingLanguage] = useState("");
+function CreateRoom({ onRoomCreated }) {
+    const [name, setName] = useState("");
+    const [language, setLanguage] = useState("JavaScript");
 
-    function Submitted(event) {
-        event.preventDefault();
+    const [loading, setLoading] = useState(false);
+    const [success, setSuccess] = useState("");
+    const [error, setError] = useState("");
 
-        if (!roomName.trim() || !programmingLanguage.trim()) {
-            alert("Please enter all room details.");
-            return;
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+
+        if (loading) return;
+
+        setLoading(true);
+        setSuccess("");
+        setError("");
+
+        try {
+            const newRoom = await createRoom({
+                name: name.trim(),
+                language
+            });
+
+            if (onRoomCreated) {
+                onRoomCreated(newRoom);
+            }
+
+            setSuccess("Room created successfully!");
+            setName("");
+            setLanguage("JavaScript");
         }
-
-        onCreateRoom({
-            roomName: roomName.trim(),
-            programmingLanguage: programmingLanguage.trim()
-        });
-
-        setRoomName("");
-        setProgrammingLanguage("");
-    }
+        catch (err) {
+            setError(err.message || "Unable to create room.");
+        }
+        finally {
+            setLoading(false);
+        }
+    };
 
     return (
-        <form
-            className="grid grid-cols-1 items-end gap-4
-                       min-[651px]:grid-cols-2
-                       min-[901px]:grid-cols-[1fr_1fr_auto]"
-            onSubmit={Submitted}
-        >
+        <div className="create-room">
+            <h2>Create a Room</h2>
 
-            <div className="flex flex-col gap-2">
-                <label
-                    htmlFor="room-name"
-                    className={`text-sm font-semibold ${headingText}`}
-                >
-                    Room Name
-                </label>
+            <form onSubmit={handleSubmit}>
+                <div>
+                    <label htmlFor="roomName">Room Name</label>
+                    <input
+                        id="roomName"
+                        type="text"
+                        placeholder="Enter room name"
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        required
+                    />
+                </div>
 
-                <input
-                    id="room-name"
-                    type="text"
-                    value={roomName}
-                    onChange={(event) => setRoomName(event.target.value)}
-                    placeholder="e.g. Java Practice"
-                    required
-                    className={inputStyle}
-                />
-            </div>
+                <div>
+                    <label htmlFor="language">
+                        Programming Language
+                    </label>
 
-            <div className="flex flex-col gap-2">
-                <label
-                    htmlFor="programming-language"
-                    className={`text-sm font-semibold ${headingText}`}
-                >
-                    Programming Language
-                </label>
+                    <select
+                        id="language"
+                        value={language}
+                        onChange={(e) => setLanguage(e.target.value)}
+                    >
+                        <option value="JavaScript">JavaScript</option>
+                        <option value="Java">Java</option>
+                        <option value="Python">Python</option>
+                        <option value="C++">C++</option>
+                    </select>
+                </div>
 
-                <input
-                    id="programming-language"
-                    type="text"
-                    value={programmingLanguage}
-                    onChange={(event) =>
-                        setProgrammingLanguage(event.target.value)
-                    }
-                    placeholder="e.g. Java, Python, JavaScript"
-                    required
-                    className={inputStyle}
-                />
-            </div>
+                <button type="submit" disabled={loading}>
+                    {loading ? "Creating..." : "Create Room"}
+                </button>
+            </form>
 
-            <button
-                className={`${btnPrimary} min-h-11 w-full
-                            min-[651px]:col-span-2 min-[651px]:w-auto min-[651px]:justify-self-start
-                            min-[901px]:col-span-1`}
-                type="submit"
-            >
-                + Create Room
-            </button>
+            {success && (
+                <p className="success-message" role="status">
+                    {success}
+                </p>
+            )}
 
-        </form>
+            {error && (
+                <p className="error-message" role="alert">
+                    {error}
+                </p>
+            )}
+        </div>
     );
 }
 
