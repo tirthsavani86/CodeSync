@@ -13,7 +13,7 @@ function Register() {
         setFormData((prev) => ({ ...prev, [name]: value, }));
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
     
         e.preventDefault();
 
@@ -23,7 +23,28 @@ function Register() {
             return;
         }
 
-        console.log("Registration form submitted:", formData);
+        const response = await fetch("http://localhost:5000/api/auth/register",
+        
+            {
+        
+                method: "POST",
+                headers: {
+                
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+            
+                    username: formData.username,
+                    email: formData.email,
+                    password: formData.password,
+                    c_password: formData.password
+                })
+            }
+        );
+
+        const data = await response.json();
+    
+        console.log("Registration form submitted:", data);
     };
 
     return (
@@ -36,9 +57,9 @@ function Register() {
                 <div className="absolute w-80 h-80 bg-accent/10 rounded-full blur-3xl bottom-0 right-0" />
                 <Link to="/" className="relative z-10 flex items-center gap-2">
 
-                    <span className="text-2xl font-bold tracking-tight">
-                        Code<span className="text-accent">Sync</span>
-                    </span>
+                    <p className={`shrink-0 text-2xl font-bold tracking-[-0.03em] first-letter:text-sky-600 dark:first-letter:text-[#38BDF8] `} >
+                    CodeSync
+                    </p>
                 
                 </Link>
 

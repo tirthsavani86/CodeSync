@@ -29,7 +29,9 @@ function Login() {
 
                 <Link to="/" className="relative z-10 flex items-center gap-2">
 
-                    <span className="text-2xl font-bold tracking-tight"> Code<span className="text-accent">Sync</span> </span>
+                    <p className={`shrink-0 text-2xl font-bold tracking-[-0.03em] first-letter:text-sky-600 dark:first-letter:text-[#38BDF8] `} >
+                    CodeSync
+                    </p>
                 
                 </Link>
 

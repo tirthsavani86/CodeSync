@@ -1,4 +1,3 @@
-
 import { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
 import { getRooms } from "../api";
@@ -20,7 +19,6 @@ function Dashboard() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
-    // Add newly created room to the existing list
     function handleRoomCreated(newRoom) {
         setRooms((previousRooms) => {
             const alreadyExists = previousRooms.some(
