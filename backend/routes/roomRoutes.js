@@ -1,5 +1,7 @@
 const express = require("express");
+const auth = require("../middleware/authMiddleware");
 const router = express.Router();
+router.use(auth);
 
 const Room = require("../models/Room");
 
@@ -127,8 +129,8 @@ router.delete("/:roomId", async(req, res) => {
 
     try{
 
-        const room = await Room.findIdAndDelete(req.params.roomId);
-
+        const room = await Room.findByIdAndDelete(req.params.roomId);
+        
         if(!room){
 
             return res.status(404).json({
