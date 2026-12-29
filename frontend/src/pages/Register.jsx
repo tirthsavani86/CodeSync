@@ -1,11 +1,14 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 function Register() {
 
     const [showPassword, setShowPassword] = useState(false);
     const [showConfirmPassword, setShowConfirmPassword] = useState(false);
     const [formData, setFormData] = useState({ username: "", email: "", password: "", confirmPassword: "", });
+    const [message, setMessage] = useState("");
+    const navigate = useNavigate();
 
     const handleChange = (e) => {
     
@@ -43,7 +46,22 @@ function Register() {
         );
 
         const data = await response.json();
+        if (response.ok) {
+            
+            setMessage(data.message);
+
+            setTimeout(() => {
     
+                navigate("/login");
+            }, 3000);
+
+        } else {
+    
+            setMessage(data.message);
+        }
+        
+        <p>{message}</p>
+
         console.log("Registration form submitted:", data);
     };
 
@@ -258,6 +276,8 @@ function Register() {
                         </button>
 
                     </form>
+
+                    {message && (<p style={{ color: "green" }}> {message}</p>)}
 
                     <div className="flex items-center gap-4 my-6">
                         

@@ -1,22 +1,74 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useContext } from "react";
-import { UserContext } from "../context/UserContext";
+import { useAuth } from "../context/AuthContext";
 import { useNavigate } from "react-router-dom";
 
 function Login() {
+    
     const [showPassword, setShowPassword] = useState(false);
     const [rememberMe, setRememberMe] = useState(false);
-    const { login } = useContext(UserContext);
+
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+
+    const { login } = useAuth();
     const navigate = useNavigate();
 
-    const handleSubmit = (e) => {
-    
-        e.preventDefault();
+    const [loading, setLoading] = useState(false);
+    const [success, setSuccess] = useState("");
+    const [error, setError] = useState("");
 
-        login();
-        navigate("/dashboard");
-    };
+    const handleSubmit = async (e) => {
+
+    e.preventDefault();
+
+    setLoading(true);
+    setSuccess("");
+    setError("");
+
+    try {
+
+        const response = await fetch("http://localhost:5000/api/auth/login", {
+            
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            credentials: "include",
+            body: JSON.stringify({
+                email,
+                password
+            })
+        });
+
+        const data = await response.json();
+        console.log("Login response:", data);
+
+        if (!response.ok) {
+    
+            setError(data.message || "Login failed");
+            return;
+        }
+
+        login(data.user);
+
+        setSuccess("Login successful!");
+
+        navigate("/dashboard", { replace: true });
+
+    } 
+    catch (err) {
+
+        console.error("ACTUAL LOGIN ERROR:", err);
+
+        setError(err.message);
+
+    } 
+    finally {
+
+        setLoading(false);
+    }
+};
 
     return (
 
@@ -129,6 +181,7 @@ function Login() {
                             <label htmlFor="email" className="block text-sm font-medium mb-2"> Email address </label>
                             <input type="email" id="email" name="email" placeholder="you@example.com" autoComplete="email" required
                                 className="w-full px-4 py-3.5 rounded-xl border border-text/20 bg-card text-heading placeholder:text-text/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                                value={email} onChange={(e) => setEmail(e.target.value)}
                             />
                         
                         </div>
@@ -144,8 +197,9 @@ function Login() {
 
                             <div className="relative">
                         
-                                <input type={showPassword ? "text" : "password"} id="password" name="password" placeholder="Enter your password"
-                                    autoComplete="current-password" required className="w-full px-4 py-3.5 pr-16 rounded-xl border border-text/20 bg-card text-heading placeholder:text-text/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
+                                <input type={showPassword ? "text" : "password"} id="password" name="password" placeholder="Enter your password" autoComplete="current-password" value={password}
+                                    onChange={(e) => setPassword(e.target.value)} required
+                                    className="w-full px-4 py-3.5 pr-16 rounded-xl border border-text/20 bg-card text-heading placeholder:text-text/60 outline-none transition focus:border-primary focus:ring-2 focus:ring-primary/20"
                                 />
 
                                 <button  type="button" onClick={() => setShowPassword(!showPassword) }
@@ -166,12 +220,16 @@ function Login() {
 
                         </div>
 
-                        <button type="submit" className="w-full py-3.5 rounded-xl bg-primary text-white font-semibold hover:brightness-110 active:scale-[0.98] transition duration-200 shadow-lg shadow-primary/20">
-                            Sign in to your account
+                        <button type="submit" disabled={loading} className="w-full py-3.5 rounded-xl bg-primary text-white font-semibold hover:brightness-110 active:scale-[0.98] transition duration-200 shadow-lg shadow-primary/20 disabled:opacity-60">
+                            {loading ? "Signing in..." : "Sign in to your account"}
                         </button>
-
+                    
                     </form>
 
+                    {loading && <p> Please wait, logging in...</p>}
+                    {success && <p style={{ color: "green" }}>{success}</p>}
+                    {error && <p style={{ color: "red" }}>{error}</p>}
+                    
                     <div className="flex items-center gap-4 my-7">
                         
                         <div className="flex-1 h-px bg-text/20" />
