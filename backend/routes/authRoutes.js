@@ -1,3 +1,4 @@
+const authMiddleware = require("../middleware/authMiddleware");
 const express = require("express");
 const bcrypt = require("bcrypt");
 const User = require("../models/User");
@@ -69,6 +70,7 @@ router.post("/login", async (req, res) => {
         if (!email || !password) {
 
             return res.status(400).json({
+
                 message: "Email and password are required."
             });
         }
@@ -81,6 +83,7 @@ router.post("/login", async (req, res) => {
         if (!nouser) {
 
             return res.status(401).json({
+
                 message: "Incorrect email or password"
             });
         }
@@ -94,28 +97,28 @@ router.post("/login", async (req, res) => {
         if (!ismatch) {
 
             return res.status(401).json({
+                
                 message: "Incorrect email or password"
             });
         }
 
-        const token = jwt.sign(
+        const token = jwt.sign({
 
-            {
-                _id: nouser._id,
-                email: nouser.email
-            },
-            process.env.JWT_SECRET,
-            {
-                expiresIn: "5s"
-            }
-        );
+            _id: nouser._id,
+            email: nouser.email
+        },
+        process.env.JWT_SECRET,{
+                
+            expiresIn: "1d"
+        });
 
         res.cookie("token", token, {
-
+        
             httpOnly: true,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax",
-            maxAge: 5000
+            maxAge: 24 * 60 * 60 * 1000,
+            path: "/"
         });
 
         res.status(200).json({
@@ -133,6 +136,50 @@ router.post("/login", async (req, res) => {
 
         console.error("Login error:", error);
         res.status(500).json({ message: "Server error" });
+    }
+});
+
+router.post("/logout", (req, res) => {
+
+    res.clearCookie("token", {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === "production",
+        sameSite: "lax",
+        path: "/"
+    });
+
+    return res.status(200).json({
+        success: true,
+        message: "Logged out successfully"
+    });
+});
+
+router.get("/me", authMiddleware, async (req, res) => {
+    try {
+        const user = await User.findById(req.user.userId).select(
+            "-password"
+        );
+
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
+
+        return res.status(200).json({
+            user: {
+                id: user._id,
+                username: user.username,
+                email: user.email
+            }
+        });
+
+    } catch (error) {
+        console.error("Authentication check error:", error);
+
+        return res.status(500).json({
+            message: "Server error"
+        });
     }
 });
 
